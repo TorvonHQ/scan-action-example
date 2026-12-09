@@ -22,10 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Change @main to @v1 after the first release.
       - name: Run Torvon/Scan
         id: torvon
-        uses: TorvonHQ/scan-action@main
+        uses: TorvonHQ/scan-action@v1
         with:
           upload-artifacts: true
           category: torvon-${{ matrix.os }}
