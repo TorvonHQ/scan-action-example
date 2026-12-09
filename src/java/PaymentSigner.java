@@ -19,7 +19,7 @@ class PaymentSigner {
         return signature.sign();
     }
 
-    byte[] legacyChecksum(byte[] data) throws GeneralSecurityException {
-        return MessageDigest.getInstance("MD5").digest(data);
+    byte[] checksum(byte[] data) throws GeneralSecurityException {
+        return MessageDigest.getInstance("SHA-256").digest(data);
     }
 }

@@ -6,5 +6,5 @@ export function newSessionKeys() {
 }
 
 export function fingerprint(value: string): string {
-  return createHash("sha1").update(value).digest("hex");
+  return createHash("sha256").update(value).digest("hex");
 }
