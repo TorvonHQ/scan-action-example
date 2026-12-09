@@ -1,0 +1,41 @@
+name: Torvon/Scan demo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write # upload findings to code scanning
+  pull-requests: read # annotate changed files first
+
+jobs:
+  scan:
+    name: Scan (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Change @main to @v1 after the first release.
+      - name: Run Torvon/Scan
+        id: torvon
+        uses: TorvonHQ/scan-action@main
+        with:
+          upload-artifacts: true
+          category: torvon-${{ matrix.os }}
+
+      - name: Show the results
+        shell: bash
+        env:
+          TOTAL: ${{ steps.torvon.outputs.findings }}
+          CRITICAL: ${{ steps.torvon.outputs.critical }}
+          HIGH: ${{ steps.torvon.outputs.high }}
+          UPLOADED: ${{ steps.torvon.outputs.sarif-uploaded }}
+        run: |
+          echo "findings=$TOTAL critical=$CRITICAL high=$HIGH uploaded=$UPLOADED"
